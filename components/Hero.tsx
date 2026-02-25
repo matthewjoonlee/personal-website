@@ -2,13 +2,59 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { useMemo } from "react";
+import { AnimatePresence, motion } from "@/lib/motion";
+import { Handshake, MenuBook, Payments, SmartToy, SportsBaseball, TrendingUp } from "@material-symbols-svg/react";
+import { RocketLaunchW600 } from "@material-symbols-svg/react/icons/rocket-launch";
+import { useEffect, useState } from "react";
 import { fadeUp } from "@/styles/motion";
 
-const subtitleText = "Building products. Studying markets. Always learning.";
-const DOME_START_DELAY = 2.95;
+const subtitleText = "I build products and study how they scale.";
 const ROCKET_DURATION = 2.65;
+const ROCKET_IMPACT_DELAY = ROCKET_DURATION - 0.02;
+const EXPLOSION_DURATION = 2.2;
+const ROCKET_X = [0, 120, 340, 560, 724];
+const ROCKET_Y = [33, 31, 26, 18, 11];
+const ROCKET_ROTATE = [31, 33, 36, 38, 39];
+const ROCKET_SCALE = [0.7, 0.84, 1.02, 1, 0.96];
+const FLIGHT_LANE_HEIGHT = 88;
+const EXPLOSION_CANVAS_WIDTH = 560;
+const EXPLOSION_CANVAS_HEIGHT = 240;
+const EXPLOSION_CENTER_X = 540;
+const EXPLOSION_CENTER_Y = 130;
+const SMOKE_DURATION = 2.35;
+const ROCKET_SMOKE = [
+  { x: 52, y: 42, size: 4.6, delay: 0.2, alpha: 0.3 },
+  { x: 112, y: 41, size: 5.1, delay: 0.38, alpha: 0.28 },
+  { x: 188, y: 39, size: 5.8, delay: 0.58, alpha: 0.26 },
+  { x: 278, y: 36, size: 6.6, delay: 0.8, alpha: 0.24 },
+  { x: 382, y: 32, size: 7.3, delay: 1.06, alpha: 0.22 },
+  { x: 500, y: 27, size: 8, delay: 1.34, alpha: 0.2 },
+  { x: 632, y: 22, size: 8.8, delay: 1.66, alpha: 0.18 }
+];
+const HERO_INTERESTS = [
+  { label: "Fintech & Stablecoins", icon: Payments, spanClass: "md:col-span-5" },
+  { label: "Transformers", icon: SmartToy, spanClass: "md:col-span-3" },
+  { label: "Market arbitrage and inefficiencies", icon: Handshake, spanClass: "md:col-span-4" },
+  { label: "Prediction markets", icon: TrendingUp, spanClass: "md:col-span-5" },
+  { label: "Deep-value investing", icon: MenuBook, spanClass: "md:col-span-4" },
+  { label: "The Dodgers", icon: SportsBaseball, spanClass: "md:col-span-3" }
+];
+const FIREWORK_SPARKS = [
+  { dx: -96, dy: -40, fall: 74, delay: 0 },
+  { dx: -78, dy: -58, fall: 86, delay: 0.03 },
+  { dx: -42, dy: -74, fall: 96, delay: 0.01 },
+  { dx: 0, dy: -84, fall: 104, delay: 0.02 },
+  { dx: 42, dy: -74, fall: 96, delay: 0.04 },
+  { dx: 78, dy: -58, fall: 86, delay: 0.02 },
+  { dx: 96, dy: -40, fall: 74, delay: 0.01 },
+  { dx: -58, dy: -20, fall: 88, delay: 0.05 },
+  { dx: 58, dy: -20, fall: 88, delay: 0.06 }
+];
+const SHOOTING_STARS = [
+  { startY: 44, endY: -52, startX: -360, endX: 1010, delay: 0.7, duration: 2.2, repeatDelay: 10.3, length: 15 },
+  { startY: 121, endY: 24, startX: -420, endX: 1092, delay: 3.1, duration: 1.95, repeatDelay: 12.7, length: 12 },
+  { startY: 176, endY: 82, startX: -300, endX: 980, delay: 6.0, duration: 2.0, repeatDelay: 11.4, length: 14 }
+];
 
 function GitHubIcon() {
   return (
@@ -94,30 +140,36 @@ function NotreDameDomeArt({ startDelay = 0 }: { startDelay?: number }) {
 }
 
 export default function Hero() {
-  const stars = useMemo(
-    () =>
-      Array.from({ length: 3 }).map((_, index) => {
-        const startY = 24 + Math.floor(Math.random() * 160);
-        const endY = startY - (90 + Math.floor(Math.random() * 70));
-        const startX = -300 - Math.floor(Math.random() * 120);
-        const endX = 980 + Math.floor(Math.random() * 180);
-        const delay = index * 1.7 + Math.random() * 4.5;
-        const duration = 1.7 + Math.random() * 1.1;
-        const repeatDelay = 7 + Math.random() * 8;
-        const length = 10 + Math.floor(Math.random() * 8);
-        return { startY, endY, startX, endX, delay, duration, repeatDelay, length, index };
-      }),
-    []
-  );
+  const [rocketReady, setRocketReady] = useState(false);
+  const [domeReady, setDomeReady] = useState(false);
+  const [interestsReady, setInterestsReady] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setRocketReady(true), 180);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!rocketReady) return;
+    const timer = window.setTimeout(() => setDomeReady(true), (ROCKET_IMPACT_DELAY + EXPLOSION_DURATION * 0.55) * 1000);
+    return () => window.clearTimeout(timer);
+  }, [rocketReady]);
+
+  useEffect(() => {
+    if (!rocketReady) return;
+    const smokeMaxDelay = Math.max(...ROCKET_SMOKE.map((puff) => puff.delay));
+    const timer = window.setTimeout(() => setInterestsReady(true), (smokeMaxDelay + SMOKE_DURATION + 0.12) * 1000);
+    return () => window.clearTimeout(timer);
+  }, [rocketReady]);
 
   return (
     <section className="section-spacing relative overflow-hidden pb-12">
       <div className="pointer-events-none absolute inset-0 hidden dark:block">
-        {stars.map((star) => (
+        {SHOOTING_STARS.map((star, index) => (
           <motion.span
             animate={{ opacity: [0, 1, 0], x: [star.startX, star.endX], y: [star.startY, star.endY] }}
             className="absolute left-0 top-0 h-[2px] rounded-full bg-[var(--dome-gold)]/85 blur-[0.45px]"
-            key={`star-${star.index}`}
+            key={`star-${index}`}
             style={{ width: `${star.length * 4}px` }}
             transition={{
               duration: star.duration,
@@ -131,17 +183,16 @@ export default function Hero() {
       </div>
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute right-2 top-1/2 hidden h-[280px] w-[280px] -translate-y-1/2 opacity-85 lg:block"
+        animate={{ opacity: domeReady ? 1 : 0 }}
+        className="pointer-events-none absolute right-0 top-1/2 z-[20] hidden h-[240px] w-[240px] -translate-y-1/2 md:block lg:h-[300px] lg:w-[300px]"
         initial={{ opacity: 0 }}
-        transition={{ delay: 0.12, duration: 0.35 }}
-        viewport={{ once: true, amount: 0.6 }}
-        whileInView={{ opacity: 1 }}
+        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
       >
-        <NotreDameDomeArt startDelay={DOME_START_DELAY} />
+        {domeReady ? <NotreDameDomeArt /> : null}
       </motion.div>
       <div className="relative z-10 grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-center">
         <motion.div
-          className="soft-panel mx-auto w-[240px] overflow-hidden rounded-2xl p-2 lg:mx-0"
+          className="soft-panel mx-auto w-[240px] overflow-hidden p-2 lg:mx-0"
           initial={{ opacity: 0, y: 8 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           viewport={{ once: true, amount: 0.4 }}
@@ -149,7 +200,7 @@ export default function Hero() {
         >
           <Image
             alt="Matthew Lee headshot"
-            className="h-auto w-full rounded-xl object-cover"
+            className="h-auto w-full object-cover"
             height={720}
             priority
             src="/Lee-Matthew_Headshot.JPG"
@@ -173,95 +224,187 @@ export default function Hero() {
               transition={{ delay: 0.08, duration: ROCKET_DURATION, ease: "linear" }}
             />
           </motion.div>
-          <div className="relative mt-3 hidden h-20 lg:block">
+          <motion.div
+            animate={{
+              height: interestsReady ? 0 : FLIGHT_LANE_HEIGHT,
+              opacity: interestsReady ? 0 : 1,
+              marginTop: interestsReady ? 0 : 10
+            }}
+            className="relative w-full max-w-[760px] overflow-visible"
+            initial={{ height: FLIGHT_LANE_HEIGHT, opacity: 1, marginTop: 10 }}
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <motion.div
+              aria-hidden="true"
+              animate={
+                rocketReady
+                  ? {
+                      opacity: [0, 1, 1, 1, 0],
+                      x: ROCKET_X,
+                      y: ROCKET_Y,
+                      rotate: ROCKET_ROTATE,
+                      scale: ROCKET_SCALE
+                    }
+                  : { opacity: 0, x: 0, y: 32, scale: 0.72, rotate: 34 }
+              }
+              className="pointer-events-none absolute left-0 top-0 z-10 text-[var(--dome-gold)] drop-shadow-[0_0_12px_rgba(212,175,55,0.95)]"
+              initial={{ opacity: 0, x: 0, y: 32, scale: 0.72, rotate: 34 }}
+              transition={{
+                duration: ROCKET_DURATION,
+                times: [0, 0.22, 0.56, 0.84, 0.98],
+                ease: "linear"
+              }}
+            >
+              <RocketLaunchW600 aria-hidden="true" height={34} width={34} />
+            </motion.div>
             <motion.svg
               aria-hidden="true"
-              className="pointer-events-none absolute left-0 top-0 h-20 w-[760px] overflow-visible text-[var(--dome-gold)]"
+              className="pointer-events-none absolute left-0 top-0 z-0 h-[88px] w-full overflow-visible text-[var(--dome-gold)]"
               fill="none"
+              animate={rocketReady ? "show" : "hidden"}
               initial="hidden"
+              preserveAspectRatio="none"
               viewBox="0 0 760 88"
-              viewport={{ once: true, amount: 0.5 }}
-              whileInView="show"
             >
-              <motion.g
-                className="drop-shadow-[0_0_12px_rgba(212,175,55,0.95)]"
-                variants={{
-                  hidden: { opacity: 0, x: 0, y: 0, scale: 0.8, rotate: -5 },
-                  show: {
-                    opacity: [0, 1, 1, 0],
-                    x: [0, 315, 724],
-                    y: [0, -6, -21],
-                    rotate: [-5, -3, -1],
-                    scale: [0.8, 1.08, 1, 0.7],
-                    transition: {
-                      duration: ROCKET_DURATION,
-                      times: [0, 0.52, 0.95, 1],
-                      ease: "linear"
-                    }
-                  }
-                }}
-              >
-                <path d="M8 38L28 44L8 50L13 44L8 38Z" fill="currentColor" />
-                <path d="M1 44H13" stroke="currentColor" strokeLinecap="round" strokeOpacity="0.75" strokeWidth="3.4" />
-                <circle cx="14.5" cy="44" fill="rgba(255,255,255,0.7)" r="2.1" />
-                <path d="M5.2 41.2L9.8 44L5.2 46.8" fill="currentColor" fillOpacity="0.7" />
-              </motion.g>
-              <motion.g
-                variants={{
-                  hidden: { opacity: 0, scale: 0.7 },
-                  show: {
-                    opacity: [0, 1, 1, 0],
-                    scale: [0.7, 1, 1.08, 1.22],
-                    transition: {
-                      delay: 2.18,
-                      duration: 1.2,
-                      times: [0, 0.18, 0.62, 1],
-                      ease: [0.22, 1, 0.36, 1]
-                    }
-                  }
-                }}
-              >
-                <motion.circle
-                  animate={{ opacity: [0, 0.95, 0], r: [1.4, 11.5, 18.5] }}
-                  cx="728"
-                  cy="19"
-                  fill="currentColor"
-                  initial={{ opacity: 0, r: 1.4 }}
-                  transition={{ delay: 2.18, duration: 1.18, ease: [0.16, 1, 0.3, 1], times: [0, 0.3, 1] }}
-                />
-                <motion.circle
-                  animate={{ opacity: [0.85, 0], r: [8.5, 33] }}
-                  cx="728"
-                  cy="19"
-                  fill="none"
-                  initial={{ opacity: 0.85, r: 8.5 }}
-                  stroke="currentColor"
-                  strokeWidth="2.1"
-                  transition={{ delay: 2.22, duration: 1.08, ease: "easeOut" }}
-                />
-                <motion.circle
-                  animate={{ opacity: [0.6, 0], r: [11.5, 42] }}
-                  cx="728"
-                  cy="19"
-                  fill="none"
-                  initial={{ opacity: 0.6, r: 11.5 }}
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  transition={{ delay: 2.28, duration: 1.06, ease: "easeOut" }}
-                />
-                <motion.path
-                  animate={{ opacity: [0, 0.68, 0], scale: [0.8, 1.2, 1.42] }}
-                  d="M728 -4V42M705 19H751M711 2L745 36M745 2L711 36"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeWidth="2.2"
-                  style={{ originX: 0.9579, originY: 0.2159 }}
-                  transition={{ delay: 2.2, duration: 1.05, ease: [0.22, 1, 0.36, 1], times: [0, 0.35, 1] }}
-                />
-              </motion.g>
+              {ROCKET_SMOKE.map((puff, index) => (
+                (() => {
+                  // Ensure each puff starts only after the rocket has passed that x-position.
+                  const positionDelay = (puff.x / ROCKET_X[ROCKET_X.length - 1]) * ROCKET_DURATION + 0.28;
+                  const smokeDelay = Math.max(puff.delay, positionDelay);
+                  return (
+                    <motion.circle
+                      animate={
+                        rocketReady
+                          ? {
+                              opacity: [0, puff.alpha, puff.alpha * 0.7, 0.22, 0],
+                              x: [0, -10, -20],
+                              y: [0, -1, -3],
+                              scale: [0.42, 0.95, 1.34, 1.7, 2.05]
+                            }
+                          : { opacity: 0, x: 0, y: 0, scale: 0.42 }
+                      }
+                      cx={puff.x}
+                      cy={puff.y}
+                      fill="currentColor"
+                      key={`smoke-${index}`}
+                      r={puff.size}
+                      transition={{
+                        delay: smokeDelay,
+                        duration: SMOKE_DURATION,
+                        ease: "easeOut",
+                        times: [0, 0.18, 0.45, 0.76, 1]
+                      }}
+                    />
+                  );
+                })()
+              ))}
             </motion.svg>
-          </div>
+            <motion.svg
+              aria-hidden="true"
+              className="pointer-events-none absolute right-[-16px] top-[-110px] overflow-visible text-[var(--dome-gold)]"
+              fill="none"
+              animate={rocketReady ? "show" : "hidden"}
+              initial="hidden"
+              style={{ width: EXPLOSION_CANVAS_WIDTH, height: EXPLOSION_CANVAS_HEIGHT }}
+              viewBox={`0 0 ${EXPLOSION_CANVAS_WIDTH} ${EXPLOSION_CANVAS_HEIGHT}`}
+            >
+              <motion.circle
+                animate={
+                  rocketReady
+                    ? { opacity: [0, 0, 0.95, 0], r: [1.2, 1.2, 36, 56] }
+                    : { opacity: 0, r: 1.2 }
+                }
+                cx={EXPLOSION_CENTER_X}
+                cy={EXPLOSION_CENTER_Y}
+                fill="currentColor"
+                initial={{ opacity: 0, r: 1.2 }}
+                transition={{
+                  delay: ROCKET_IMPACT_DELAY,
+                  duration: 1.28,
+                  ease: [0.16, 1, 0.3, 1],
+                  times: [0, 0.08, 0.34, 1]
+                }}
+              />
+              <motion.circle
+                animate={
+                  rocketReady ? { opacity: [0, 0, 0.78, 0], r: [16, 16, 16, 96] } : { opacity: 0, r: 16 }
+                }
+                cx={EXPLOSION_CENTER_X}
+                cy={EXPLOSION_CENTER_Y}
+                fill="none"
+                initial={{ opacity: 0, r: 16 }}
+                stroke="currentColor"
+                strokeWidth="2.4"
+                transition={{ delay: ROCKET_IMPACT_DELAY + 0.04, duration: 1.2, ease: "easeOut", times: [0, 0.08, 0.22, 1] }}
+              />
+              <motion.circle
+                animate={
+                  rocketReady ? { opacity: [0, 0, 0.52, 0], r: [26, 26, 26, 128] } : { opacity: 0, r: 26 }
+                }
+                cx={EXPLOSION_CENTER_X}
+                cy={EXPLOSION_CENTER_Y}
+                fill="none"
+                initial={{ opacity: 0, r: 26 }}
+                stroke="currentColor"
+                strokeWidth="1.9"
+                transition={{ delay: ROCKET_IMPACT_DELAY + 0.1, duration: 1.18, ease: "easeOut", times: [0, 0.09, 0.24, 1] }}
+              />
+              {FIREWORK_SPARKS.map((spark, index) => (
+                <motion.circle
+                  animate={
+                    rocketReady
+                      ? {
+                          opacity: [0, 1, 0.75, 0],
+                          x: [0, spark.dx, spark.dx * 0.74],
+                          y: [0, spark.dy, spark.dy + spark.fall],
+                          r: [0.8, 1.8, 1.2, 0.25]
+                        }
+                      : { opacity: 0, x: 0, y: 0, r: 0.8 }
+                  }
+                  cx={EXPLOSION_CENTER_X}
+                  cy={EXPLOSION_CENTER_Y}
+                  fill="currentColor"
+                  initial={{ opacity: 0, x: 0, y: 0, r: 0.8 }}
+                  key={`spark-${index}`}
+                  transition={{
+                    delay: ROCKET_IMPACT_DELAY + spark.delay,
+                    duration: 2.2,
+                    ease: "easeOut",
+                    times: [0, 0.18, 0.54, 1]
+                  }}
+                />
+              ))}
+            </motion.svg>
+          </motion.div>
+          <AnimatePresence initial={false}>
+            {interestsReady ? (
+              <motion.div
+                animate={{ opacity: 1, y: 0 }}
+                className="max-w-[980px] pt-5 md:pr-[260px] lg:pr-[300px]"
+                exit={{ opacity: 0, y: 6 }}
+                initial={{ opacity: 0, y: 10 }}
+                transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <p className="eyebrow">Interests</p>
+                <div className="grid grid-cols-2 gap-2 pt-3 md:grid-cols-12">
+                  {HERO_INTERESTS.map((interest, index) => (
+                    <motion.p
+                      animate={{ opacity: 1, x: 0, y: 0 }}
+                      className={`soft-panel col-span-1 px-2.5 py-1.5 text-xs md:text-sm ${interest.spanClass}`}
+                      initial={{ opacity: 0, x: -16, y: 4 }}
+                      key={interest.label}
+                      transition={{ delay: 0.07 * index, duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <span className="inline-flex items-center gap-1.5">
+                        <interest.icon aria-hidden="true" height={14} width={14} />
+                        {interest.label}
+                      </span>
+                    </motion.p>
+                  ))}
+                </div>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
           <div className="flex flex-wrap gap-3 pt-8">
             <Link
               className="button-base"

@@ -1,14 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "@/lib/motion";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Visibility, Workspaces } from "@material-symbols-svg/react";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const navItems = [
-  { href: "/projects", label: "Projects" },
-  { href: "/reading", label: "Reading" }
+  { href: "/projects", label: "Projects", icon: Workspaces },
+  { href: "/reading", label: "Watching", icon: Visibility }
 ];
 
 export default function Navbar() {
@@ -48,7 +49,7 @@ export default function Navbar() {
         >
           <motion.div
             className="absolute inset-x-0 top-0 h-[2px] origin-left bg-appAccent/70"
-            style={{ scaleX: progressScale }}
+            style={{ scaleX: progressScale, backgroundColor: "color-mix(in srgb, var(--dome-gold) 82%, transparent)" }}
           />
           <Link className="font-heading text-2xl tracking-wide text-appTextPrimary drop-shadow-[0_0_8px_rgba(30,58,138,0.24)]" href="/">
             Matthew Lee
@@ -64,22 +65,25 @@ export default function Navbar() {
               >
                 {hoveredHref === item.href ? (
                   <motion.span
-                    className="absolute inset-0 rounded-md bg-appAccent/12"
+                    className="absolute inset-0 rounded-md"
                     layoutId="nav-hover-pill"
+                    style={{ backgroundColor: "color-mix(in srgb, var(--dome-gold) 18%, transparent)" }}
                     transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                   />
                 ) : null}
                 <motion.span
                   animate={{ y: condensed ? -0.5 : 0 }}
-                  className="relative z-10 inline-block"
+                  className="relative z-10 inline-flex items-center gap-1.5"
                   transition={{ duration: 0.25 }}
                 >
+                  <item.icon aria-hidden="true" height={15} width={15} />
                   {item.label}
                 </motion.span>
                 {pathname === item.href ? (
                   <motion.span
-                    className="absolute bottom-[4px] left-2 right-2 h-[2px] bg-appAccent"
+                    className="absolute bottom-[4px] left-2 right-2 h-[2px]"
                     layoutId="nav-active-line"
+                    style={{ backgroundColor: "var(--dome-gold)" }}
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   />
                 ) : null}
@@ -93,7 +97,10 @@ export default function Navbar() {
                 href={item.href}
                 key={`mobile-${item.href}`}
               >
-                {item.label}
+                <span className="inline-flex items-center gap-1">
+                  <item.icon aria-hidden="true" height={12} width={12} />
+                  {item.label}
+                </span>
               </Link>
             ))}
           </div>

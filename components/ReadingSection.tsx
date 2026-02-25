@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "@/lib/motion";
 import { fadeUp, staggerContainer, staggerItem } from "@/styles/motion";
 import type { ReadingItem } from "@/data/reading";
 
@@ -17,7 +17,7 @@ export default function ReadingSection({ title, items }: { title: string; items:
           whileInView="show"
         >
           {items.map((item) => (
-            <motion.article className="soft-panel rounded-xl p-5" key={item.title} variants={staggerItem}>
+            <motion.article className="soft-panel p-5" key={item.title} variants={staggerItem}>
               {item.link ? (
                 <a className="link-underline font-medium" href={item.link} rel="noreferrer" target="_blank">
                   {item.title}

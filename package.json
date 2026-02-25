@@ -9,7 +9,8 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "framer-motion": "^11.18.2",
+    "@material-symbols-svg/react": "^0.1.23",
+    "motion": "^12.34.3",
     "next": "^15.5.12",
     "next-themes": "^0.4.4",
     "react": "^19.0.0",

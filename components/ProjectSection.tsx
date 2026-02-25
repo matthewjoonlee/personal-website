@@ -9,7 +9,7 @@ export default function ProjectSection({
   onProjectHover?: (project: ProjectRecord | SubProjectRecord) => void;
 }) {
   return (
-    <section className="section-spacing border-t border-appLine pt-10">
+    <section className="border-t border-appLine py-6 md:py-7">
       <ProjectExpandable onProjectHover={onProjectHover} project={project} />
     </section>
   );

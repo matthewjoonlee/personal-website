@@ -30,13 +30,23 @@ export const projects: ProjectRecord[] = [
     projectLink: "https://vensoc.vercel.app/"
   },
   {
-    title: "AI Consultant - Insurance Sales Automation",
+    title: "AI Automation Consultant - Insurance Sales Automation",
     organization: "Independent Consulting",
     date: "2025-Present",
     preview:
       "Designing AI-driven CRM and automation systems to improve lead response time and conversion in insurance sales workflows.",
     description:
       "Working with insurance sales operations, I identified that lead conversion was limited by manual follow-ups, inconsistent CRM logging, and delayed response times. I designed and implemented automated AI workflows using Zapier and REST API integrations with Redtail CRM. These systems automatically capture inbound leads, log data into CRM pipelines, trigger contextual follow-ups, and schedule tasks based on interaction history. By structuring the intake-to-follow-up lifecycle as a product system, I improved response consistency and created scalable automation infrastructure to support ongoing customer acquisition."
+  },
+  {
+    title: "Yelo - Product and Growth",
+    organization: "Yelo",
+    date: "March 2025-Present",
+    preview:
+      "Designing and scaling Yelo's social ride experience across product and growth, from feature iteration to campus expansion.",
+    description:
+      "At Yelo, I work across product and growth to help evolve the platform from a rideshare app into a social ride network for Gen Z. In close collaboration with engineering and design, I designed, built, and iterated on core experiences like the social feed and search page using Figma, Claude, and Cursor. Alongside product execution, I led growth work through 200+ user interviews to uncover friction points and identify high-leverage opportunities, which shaped roadmap priorities, feature sequencing, and go-to-market strategy. These efforts contributed to user expansion of over 1000% across 15+ campuses.",
+    projectLink: "https://www.rideyelo.com/"
   },
   {
     title: "Student International Business Council (SIBC)",

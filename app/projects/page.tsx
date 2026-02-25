@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "@/lib/motion";
 import ProjectSection from "@/components/ProjectSection";
 import SIBCSection from "@/components/SIBCSection";
+import SharedPageHeading from "@/components/SharedPageHeading";
 import type { ProjectRecord, SubProjectRecord } from "@/data/projects";
 import { projects } from "@/data/projects";
 
@@ -20,6 +21,8 @@ export default function ProjectsPage() {
   const sibcProject = projects.find((project) => project.title === "Student International Business Council (SIBC)");
   const nonSibcTitles = [
     "Vensoc - Stablecoin-Native Social Payments",
+    "Yelo - Product and Growth",
+    "AI Automation Consultant - Insurance Sales Automation",
     "Ford - Digital Product Management",
     "NDVC - General Atlantic Value Creation Advisory",
     "Consulting Connect - Strategic Expansion Case Competition"
@@ -38,18 +41,15 @@ export default function ProjectsPage() {
 
   return (
     <div className="pb-10">
-      <section className="section-spacing pb-8">
-        <p className="eyebrow">Selected Work</p>
-        <h1 className="font-heading pt-3 text-5xl">Projects</h1>
-        <p className="muted max-w-2xl pt-4 leading-relaxed">
-          Product, strategy, and market-driven projects across enterprise collaboration, fintech infrastructure, and
-          venture evaluation.
-        </p>
-      </section>
+      <SharedPageHeading
+        description="Product, strategy, and market-driven projects across enterprise collaboration, fintech infrastructure, and venture evaluation."
+        eyebrow="Selected Work"
+        title="Projects"
+      />
 
       {previewDeck ? (
         <section className="pb-6 lg:hidden">
-          <div className="soft-panel rounded-2xl p-4">
+          <div className="soft-panel p-4">
             <button
               aria-expanded={mobilePreviewOpen}
               className="flex w-full items-center justify-between text-left"
@@ -77,7 +77,7 @@ export default function ProjectsPage() {
                   <AnimatePresence mode="wait">
                     <motion.div key={previewDeck} {...channelTransition}>
                       <p className="muted pt-2 text-sm">{previewProject?.date ?? ""}</p>
-                      <div className="mt-4 overflow-hidden rounded-xl border border-appLine bg-appBg">
+                      <div className="mt-4 overflow-hidden border border-appLine bg-appBg">
                         <iframe
                           className="h-[320px] w-full"
                           src={`${previewDeck}#page=1&view=FitH&toolbar=0&navpanes=0&scrollbar=0`}
@@ -111,7 +111,7 @@ export default function ProjectsPage() {
               {previewDeck ? (
                 <motion.div
                   animate={{ opacity: 1, y: 0, height: "auto", scaleY: 1 }}
-                  className="soft-panel relative overflow-visible rounded-[28px] border-2 p-4 shadow-[0_10px_28px_rgba(0,0,0,0.22)]"
+                  className="soft-panel relative overflow-visible border-2 p-4 shadow-[0_10px_28px_rgba(0,0,0,0.22)]"
                   exit={{ opacity: 0, y: 8, height: 0, scaleY: 0.04 }}
                   initial={{ opacity: 0, y: 8, height: 0, scaleY: 0.04 }}
                   transition={{ duration: 0.36, ease: tvEase }}
@@ -126,7 +126,7 @@ export default function ProjectsPage() {
                       <p className="eyebrow">Deck Preview</p>
                       <h2 className="font-heading pt-2 text-2xl">{previewProject?.title ?? "Selected Project"}</h2>
                       <p className="muted pt-1 text-sm">{previewProject?.date ?? ""}</p>
-                      <div className="relative mt-4 overflow-hidden rounded-[18px] border border-appLine bg-black">
+                      <div className="relative mt-4 overflow-hidden border border-appLine bg-black">
                         <iframe
                           className="h-[440px] w-full"
                           src={`${previewDeck}#page=1&view=FitH&toolbar=0&navpanes=0&scrollbar=0`}

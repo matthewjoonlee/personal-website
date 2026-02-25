@@ -1,26 +1,26 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "@/lib/motion";
 
 export default function HomeScrollLine() {
   const { scrollYProgress } = useScroll();
-  const pathLength = useTransform(scrollYProgress, [0, 0.9], [0.02, 1]);
-  const pathOpacity = useTransform(scrollYProgress, [0, 0.1, 0.95], [0.08, 0.42, 0.5]);
-  const floatY = useTransform(scrollYProgress, [0, 1], [18, -56]);
-  const dashOffset = useTransform(scrollYProgress, [0, 1], [0, -105]);
+  const pathLength = useTransform(scrollYProgress, [0.08, 0.72], [0, 1]);
+  const pathOpacity = useTransform(scrollYProgress, [0.06, 0.1, 0.75], [0, 0.95, 0.85]);
 
   return (
-    <motion.div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[1] hidden lg:block">
-      <motion.svg className="h-full w-full" fill="none" style={{ y: floatY }} viewBox="0 0 100 100">
-        <motion.path
-          d="M86 4C92 9 93 15 88 20C84 24 84 29 89 34C94 39 94 45 88 50C83 55 84 60 90 66C95 72 94 79 88 85C84 89 84 94 90 98"
-          pathLength={pathLength}
-          stroke="var(--accent)"
-          strokeLinecap="round"
-          strokeWidth="0.26"
-          style={{ opacity: pathOpacity, strokeDasharray: "0.9 0.7", strokeDashoffset: dashOffset }}
-        />
-      </motion.svg>
-    </motion.div>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]">
+      <div className="mx-auto h-full max-w-[76rem] px-6">
+        <motion.svg className="h-full w-full text-[var(--dome-gold)]" fill="none" viewBox="0 0 1216 1900">
+          <motion.path
+            d="M118 500H950C1046 500 1108 558 1108 652V962C1108 1060 1048 1124 946 1124H284C178 1124 94 1194 86 1300V1508H1110"
+            pathLength={pathLength}
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeWidth="2.1"
+            style={{ opacity: pathOpacity }}
+          />
+        </motion.svg>
+      </div>
+    </div>
   );
 }

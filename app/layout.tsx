@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Mono, DM_Sans } from "next/font/google";
+import { DM_Mono, DM_Sans, Sora } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -20,6 +20,13 @@ const dmMono = DM_Mono({
   display: "swap"
 });
 
+const sora = Sora({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sora",
+  display: "swap"
+});
+
 export const metadata: Metadata = {
   title: "Matthew Lee | Builder & Product Operator",
   description: "Exploring products, capital, and market structure."
@@ -28,7 +35,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html className="dark" lang="en" suppressHydrationWarning>
-      <body className={`${dmSans.className} ${dmSans.variable} ${dmMono.variable} antialiased`}>
+      <body className={`${dmSans.className} ${dmSans.variable} ${dmMono.variable} ${sora.variable} antialiased`}>
         <ThemeStyles />
         <Providers>
           <Navbar />
