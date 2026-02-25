@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-heading: var(--font-dm-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: var(--font-dm-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-dm-mono), "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.shell {
+  margin: 0 auto;
+  max-width: 76rem;
+  padding: 0 1.5rem;
+}
+
+.section-spacing {
+  padding: 4.5rem 0;
+}
+
+.eyebrow {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+.link-underline {
+  position: relative;
+  padding-bottom: 0.125rem;
+}
+
+.link-underline::after {
+  position: absolute;
+  bottom: -0.125rem;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  content: "";
+  opacity: 0;
+  transform: scaleX(0.2);
+  transform-origin: left;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.soft-panel {
+  background: color-mix(in srgb, var(--background-secondary) 86%, transparent);
+  border: 1px solid var(--line-color);
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--background) 76%, transparent);
+  transition: border-color 280ms ease, transform 280ms ease, box-shadow 280ms ease, background-color 280ms ease;
+}
+
+.button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-color);
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+  transform: translateY(0);
+  transition: border-color 220ms ease, color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.button-base:hover,
+.button-base:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 12%, transparent);
+  transform: translateY(-1px);
+}
+
+.button-base:active {
+  transform: translateY(0);
+}
