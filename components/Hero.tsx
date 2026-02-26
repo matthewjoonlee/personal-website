@@ -111,31 +111,21 @@ function NotreDameDomeArt({ startDelay = 0 }: { startDelay?: number }) {
   ];
 
   return (
-    <motion.svg
-      aria-hidden="true"
-      className="h-full w-full text-[var(--dome-gold)]"
-      fill="none"
-      viewBox="0 0 225 225"
-    >
+    <svg aria-hidden="true" className="h-full w-full text-[var(--dome-gold)]" fill="none" viewBox="0 0 225 225">
       {domePaths.map((d, index) => (
-        <motion.path
-          animate={{ pathLength: [0, 1, 1, 0], opacity: [0, 1, 1, 0] }}
+        <path
+          className="dome-draw-path"
           d={d}
           key={`draw-${index}`}
+          pathLength={1}
           stroke="currentColor"
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth={index >= 10 ? 4.2 : 3.4}
-          transition={{
-            duration: 6.6,
-            times: [0, 0.42, 0.78, 1],
-            ease: "linear",
-            repeat: Infinity,
-            delay: startDelay + index * 0.16
-          }}
+          style={{ animationDelay: `${startDelay + index * 0.16}s` }}
         />
       ))}
-    </motion.svg>
+    </svg>
   );
 }
 
@@ -150,10 +140,11 @@ export default function Hero() {
   }, []);
 
   useEffect(() => {
-    if (!rocketReady) return;
+    // Start dome on a fixed mount-timer so it still runs in production
+    // even if rocket state timing differs across environments.
     const timer = window.setTimeout(() => setDomeReady(true), (ROCKET_IMPACT_DELAY + EXPLOSION_DURATION * 0.55) * 1000);
     return () => window.clearTimeout(timer);
-  }, [rocketReady]);
+  }, []);
 
   useEffect(() => {
     if (!rocketReady) return;
@@ -184,7 +175,7 @@ export default function Hero() {
       <motion.div
         aria-hidden="true"
         animate={{ opacity: domeReady ? 1 : 0 }}
-        className="pointer-events-none absolute right-0 top-1/2 z-[20] hidden h-[240px] w-[240px] -translate-y-1/2 md:block lg:h-[300px] lg:w-[300px]"
+        className="pointer-events-none absolute right-0 top-1/2 z-[20] h-[160px] w-[160px] -translate-y-1/2 sm:h-[210px] sm:w-[210px] md:h-[240px] md:w-[240px] lg:h-[300px] lg:w-[300px]"
         initial={{ opacity: 0 }}
         transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
       >

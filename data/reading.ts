@@ -113,19 +113,33 @@ export const reading = {
   ideas: [
     {
       title: "Saaspocalypse",
-      author: "AI-native software disruption thesis"
+      author:
+        "AI-native tools are compressing the value of legacy SaaS layers by shifting advantage from feature breadth to speed, distribution, and workflow-level automation."
     },
     {
       title: "Social Accountability Network",
-      author: "Product concept on behavior, trust, and incentives"
+      author:
+        "A behavior-first network model where accountability is embedded into social interactions, using transparent incentives and reputation loops to improve trust and follow-through."
     },
     {
-      title: "The Chinese invasion of Taiwan",
-      author: "Geopolitical scenario and market implications"
+      title: "Markets as Real-Time Truth Engines",
+      author:
+        "Prediction markets compress incentives and information into probabilities, transforming capital-weighted belief into actionable signals for policymakers, investors, and institutions."
     },
     {
-      title: "USA attack of Iran",
-      author: "Geopolitical escalation scenario and market impact"
+      title: "AI Agents as Economic Actors",
+      author:
+        "As autonomous agents begin trading and influencing markets, we need identity and observability layers that separate human conviction from synthetic participation."
+    },
+    {
+      title: "Programmable Trust Infrastructure",
+      author:
+        "The next generation of fintech will encode trust directly into systems, aligning incentives, detecting manipulation, and enabling real-time decisions at institutional scale."
+    },
+    {
+      title: "Decision Systems Over Dashboards",
+      author:
+        "The next generation of software will not simply visualize data but operationalize it, converting live signals into automated, constraint-aware decisions."
     }
   ] as ReadingItem[]
 };
