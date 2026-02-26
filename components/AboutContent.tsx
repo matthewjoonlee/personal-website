@@ -52,11 +52,6 @@ export default function AboutContent() {
           viewport={{ once: true, amount: 0.45 }}
           whileInView={{ opacity: 1, x: 0 }}
         >
-          <motion.div
-            animate={{ opacity: [0.3, 0.95, 0.3], scaleX: [0.85, 1, 0.85] }}
-            className="pointer-events-none absolute -left-20 top-1/2 h-[2px] w-20 -translate-y-1/2 bg-[var(--dome-gold)]"
-            transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-          />
           <AboutMorphTotem />
         </motion.div>
       </div>
