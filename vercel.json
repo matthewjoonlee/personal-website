@@ -1,0 +1,4 @@
+{
+  "installCommand": "npm ci --cache /tmp/.npm --prefer-offline --no-audit --no-fund",
+  "buildCommand": "npm run build"
+}
