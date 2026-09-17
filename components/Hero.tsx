@@ -119,7 +119,7 @@ function NotreDameDomeArt({ startDelay = 0 }: { startDelay?: number }) {
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth={index >= 10 ? 4.2 : 3.4}
-          style={{ animationDelay: `${startDelay + index * 0.16}s` }}
+          style={{ animationDelay: `${startDelay + index * 0.23}s` }}
         />
       ))}
     </svg>
