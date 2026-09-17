@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "@/lib/motion";
-import { Handshake, MenuBook, Payments, SmartToy, SportsBaseball, TrendingUp } from "@material-symbols-svg/react";
+import { motion } from "@/lib/motion";
 import { RocketLaunchW600 } from "@material-symbols-svg/react/icons/rocket-launch";
 import { useEffect, useState } from "react";
 import { fadeUp } from "@/styles/motion";
@@ -31,13 +30,11 @@ const ROCKET_SMOKE = [
   { x: 500, y: 27, size: 8, delay: 1.34, alpha: 0.2 },
   { x: 632, y: 22, size: 8.8, delay: 1.66, alpha: 0.18 }
 ];
-const HERO_INTERESTS = [
-  { label: "Fintech & Stablecoins", icon: Payments, spanClass: "md:col-span-5" },
-  { label: "Transformers", icon: SmartToy, spanClass: "md:col-span-3" },
-  { label: "Market arbitrage and inefficiencies", icon: Handshake, spanClass: "md:col-span-4" },
-  { label: "Prediction markets", icon: TrendingUp, spanClass: "md:col-span-5" },
-  { label: "Deep-value investing", icon: MenuBook, spanClass: "md:col-span-4" },
-  { label: "The Dodgers", icon: SportsBaseball, spanClass: "md:col-span-3" }
+const PROFESSIONAL_TIMELINE = [
+  { label: "Notre Dame Investment Office", timeframe: "January 2025-September 2026", tentative: false },
+  { label: "Ford Product Management Intern", timeframe: "May 2025-August 2025", tentative: false },
+  { label: "Yelo Product and Growth", timeframe: "March 2025-Present", tentative: false },
+  { label: "Product Intern at Capital One", timeframe: "June 2026-August 2026", tentative: false }
 ];
 const FIREWORK_SPARKS = [
   { dx: -96, dy: -40, fall: 74, delay: 0 },
@@ -206,7 +203,9 @@ export default function Hero() {
             transition={{ delay: 0.08, duration: ROCKET_DURATION * 0.92, ease: "linear" }}
           >
             <p className="eyebrow inline-block">Builder & Product Operator</p>
-            <h1 className="font-heading pt-4 text-5xl leading-[1.05] md:text-7xl">Matthew Lee</h1>
+            <h1 className="font-heading pt-4 text-5xl leading-[1.05] tracking-[-0.04em] md:text-7xl">
+              Matthew Lee
+            </h1>
             <p className="muted pt-6 text-lg md:text-xl">{subtitleText}</p>
             <motion.span
               animate={{ opacity: [0, 1, 0], x: ["-14%", "108%"] }}
@@ -367,35 +366,6 @@ export default function Hero() {
               ))}
             </motion.svg>
           </motion.div>
-          <AnimatePresence initial={false}>
-            {interestsReady ? (
-              <motion.div
-                animate={{ opacity: 1, y: 0 }}
-                className="max-w-[980px] pt-5 md:pr-[260px] lg:pr-[300px]"
-                exit={{ opacity: 0, y: 6 }}
-                initial={{ opacity: 0, y: 10 }}
-                transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <p className="eyebrow">Interests</p>
-                <div className="grid grid-cols-2 gap-2 pt-3 md:grid-cols-12">
-                  {HERO_INTERESTS.map((interest, index) => (
-                    <motion.p
-                      animate={{ opacity: 1, x: 0, y: 0 }}
-                      className={`soft-panel col-span-1 px-2.5 py-1.5 text-xs md:text-sm ${interest.spanClass}`}
-                      initial={{ opacity: 0, x: -16, y: 4 }}
-                      key={interest.label}
-                      transition={{ delay: 0.07 * index, duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <span className="inline-flex items-center gap-1.5">
-                        <interest.icon aria-hidden="true" height={14} width={14} />
-                        {interest.label}
-                      </span>
-                    </motion.p>
-                  ))}
-                </div>
-              </motion.div>
-            ) : null}
-          </AnimatePresence>
           <div className="flex flex-wrap gap-3 pt-8">
             <Link
               className="button-base"
@@ -423,6 +393,23 @@ export default function Hero() {
                 LinkedIn
               </span>
             </Link>
+          </div>
+          <div className="max-w-[980px] pt-8 md:pr-[260px] lg:pr-[300px]">
+            <p className="eyebrow">Professional Timeline</p>
+            <div className="mt-3 border-l border-appLine pl-4 md:grid md:grid-cols-4 md:gap-3 md:border-l-0 md:pl-0">
+              {PROFESSIONAL_TIMELINE.map((entry, entryIndex) => (
+                <div
+                  className={`relative pb-4 md:border-l md:border-appLine md:pb-0 md:pl-3 ${
+                    entry.tentative ? "opacity-60" : ""
+                  }`}
+                  key={`${entry.label}-${entryIndex}`}
+                >
+                  <span className="absolute -left-[21px] top-1.5 h-2.5 w-2.5 border border-appLine bg-[var(--dome-gold)] md:-left-[6px]" />
+                  <p className="text-sm leading-snug md:text-[0.92rem]">{entry.label}</p>
+                  <p className="muted pt-1 text-xs">{entry.timeframe}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </motion.div>
       </div>

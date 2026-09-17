@@ -20,6 +20,24 @@ export type ProjectRecord = {
 
 export const projects: ProjectRecord[] = [
   {
+    title: "AI Personal Assistant",
+    organization: "Independent Project",
+    date: "2026-Present",
+    preview:
+      "A mobile AI personal assistant built around a persistent personal-context layer, RAG, and intelligent model routing.",
+    description:
+      "Building a mobile AI personal assistant built around a persistent personal-context layer, RAG, and intelligent model routing. The system retrieves relevant information from a user's connected services and dynamically selects the appropriate AI model based on task complexity, latency, privacy, and cost. Smaller or open-source models can handle routine tasks, while more capable models are reserved for complex reasoning and agentic workflows. Specialized agents can then interact with tools such as email, calendars, maps, and commerce APIs to take actions on the user's behalf."
+  },
+  {
+    title: "Prediction Market Intelligence Engine",
+    organization: "Independent Project",
+    date: "2026-Present",
+    preview:
+      "A real-time system that aggregates prediction markets across platforms like Kalshi and Polymarket to surface mispriced markets.",
+    description:
+      "Building a real-time system that aggregates prediction markets across platforms such as Kalshi and Polymarket to identify pricing discrepancies and potentially mispriced markets. The system uses APIs to ingest live market data, normalizes contracts into comparable implied probabilities, and uses embeddings/LLMs to semantically match markets that represent the same or related outcomes. An opportunity-ranking engine accounts for spreads, fees, liquidity, and confidence in market equivalence to surface actionable market insights."
+  },
+  {
     title: "Vensoc - Stablecoin-Native Social Payments",
     organization: "Independent Project",
     date: "Dec 2025-Present",

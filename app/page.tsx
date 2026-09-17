@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import Currently from "@/components/Currently";
+import Interests from "@/components/Interests";
 import AboutContent from "@/components/AboutContent";
 
 export default function HomePage() {
@@ -8,6 +9,7 @@ export default function HomePage() {
       <Hero />
       <AboutContent />
       <Currently />
+      <Interests />
     </div>
   );
 }

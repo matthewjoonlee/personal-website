@@ -3,13 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --font-heading: var(--font-dm-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: var(--font-dm-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: var(--font-neue-montreal), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: var(--font-neue-montreal), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-dm-mono), "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 }
 
 * {
   box-sizing: border-box;
+}
+
+.font-heading {
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 html,

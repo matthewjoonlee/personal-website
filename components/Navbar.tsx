@@ -4,12 +4,12 @@ import Link from "next/link";
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "@/lib/motion";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Visibility, Workspaces } from "@material-symbols-svg/react";
+import { LocalLibrary, Workspaces } from "@material-symbols-svg/react";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const navItems = [
   { href: "/projects", label: "Projects", icon: Workspaces },
-  { href: "/reading", label: "Watching", icon: Visibility }
+  { href: "/reading", label: "Library", icon: LocalLibrary }
 ];
 
 export default function Navbar() {

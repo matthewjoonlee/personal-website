@@ -27,16 +27,20 @@ export default function AboutContent() {
             About Me
           </motion.h1>
           <motion.p className="max-w-3xl pt-6 text-lg leading-relaxed" variants={sectionItem}>
-            Hi, my name is Matthew Lee. I am a junior at the University of Notre Dame studying Computer Science with
-            minors in Business and Theology. I live in O&apos;Neill Family Hall on campus, and I am originally from Santa
-            Clarita, California.
+            Hi, my name is Matthew Lee. I am a senior at the University of Notre Dame studying Computer Science with
+            minors in Business and Theology. I lived in O&apos;Neill Family Hall and now live off-campus, and I am
+            originally from Santa Clarita, California.
           </motion.p>
           <motion.p className="max-w-3xl pt-5 text-lg leading-relaxed" variants={sectionItem}>
-            I am passionate about building and scaling user-first products in fast-paced environments. I am
-            especially interested in building AI and fintech products and the intersection of product, startups,
-            and venture capital. I also enjoy learning about how markets work and where inefficiencies emerge, and I spend time
-            trading to put theory into practice. I love learning new things and am inspired by meeting passionate, curious
-            people.
+            I am passionate about building and scaling user-first products in fast-paced environments, and I have a
+            strong pull toward startups, valuing their speed, ownership, and impact. I am especially interested in
+            building AI and fintech products and the intersection of product, startups, and venture capital. I am
+            also fascinated by how technology is reshaping finance, from prediction markets and new asset classes to
+            faster, more efficient ways to move money.
+          </motion.p>
+          <motion.p className="max-w-3xl pt-5 text-lg leading-relaxed" variants={sectionItem}>
+            After graduation, I&apos;ll be in New York, and I&apos;m excited to meet founders and teams building
+            there. I love learning new things and am inspired by meeting passionate, curious people.
           </motion.p>
           <motion.div className="flex flex-wrap gap-3 pt-6" variants={sectionItem}>
             <Link className="button-base" href="/projects">

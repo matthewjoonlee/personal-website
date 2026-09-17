@@ -2,53 +2,39 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "@/lib/motion";
-import { Bolt, Code, Paid, TrendingUp } from "@material-symbols-svg/react";
+import { Analytics, DirectionsCar, Drone, SmartToy, Storefront } from "@material-symbols-svg/react";
 import { fadeUp, sectionItem } from "@/styles/motion";
 
-function CrossIcon() {
-  return (
-    <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 24 24" width="20">
-      <path d="M12 4V20" stroke="currentColor" strokeLinecap="round" strokeWidth="2.2" />
-      <path d="M7.5 9.5H16.5" stroke="currentColor" strokeLinecap="round" strokeWidth="2.2" />
-    </svg>
-  );
-}
+type CurrentlyItem = {
+  text: string;
+  icon: typeof DirectionsCar;
+  link?: string;
+};
 
-const items = [
+const items: CurrentlyItem[] = [
   {
-    text: "Building a stablecoin-native payment layer (Vensoc) using Coinbase Developer Platform, Base, and Circle",
-    icon: Paid
+    text: "Building and writing software for an autonomous driving robot",
+    icon: DirectionsCar
   },
   {
-    text: "Building and growing Yelo",
-    icon: Bolt,
-    link: "https://www.rideyelo.com/"
+    text: "Writing software for a multi-drone fleet built for search-and-rescue operations",
+    icon: Drone
   },
   {
-    text: "Leading the Tech Division of Notre Dame's largest student organization with 1000+ members",
-    icon: Bolt
+    text: "Implementing AI automation for small businesses in South Bend",
+    icon: Storefront
   },
   {
-    text: "Building an arbitrage & value bot for prediction markets (Kalshi & Polymarket)",
-    icon: Code
+    text: "Building a mobile AI personal assistant with a persistent personal-context layer, RAG, and intelligent model routing across specialized agents",
+    icon: SmartToy
   },
   {
-    text: "Studying deep-value small to mid-cap equities",
-    icon: TrendingUp
-  },
-  {
-    text: "Receiving the Sacrament of Confirmation",
-    icon: CrossIcon
+    text: "Building a Prediction Market Intelligence Engine that surfaces mispriced markets across Kalshi and Polymarket",
+    icon: Analytics
   }
 ];
 
 const CARD_GAP = 20;
-const professionalTimeline = [
-  { label: "Notre Dame Investment Office", timeframe: "January 2025-Present", tentative: false },
-  { label: "Ford Product Management Intern", timeframe: "May 2025-August 2025", tentative: false },
-  { label: "Yelo Product and Growth", timeframe: "March 2025-Present", tentative: false },
-  { label: "Product Intern at Capital One", timeframe: "Summer 2026 (Offer)", tentative: true }
-];
 
 export default function Currently() {
   const [index, setIndex] = useState(0);
@@ -182,24 +168,6 @@ export default function Currently() {
               >
                 →
               </button>
-            </div>
-          </div>
-
-          <div className="pt-6">
-            <p className="eyebrow">Professional Timeline</p>
-            <div className="mt-3 border-l border-appLine pl-4 md:grid md:grid-cols-4 md:gap-3 md:border-l-0 md:pl-0">
-              {professionalTimeline.map((entry, entryIndex) => (
-                <div
-                  className={`relative pb-4 md:border-l md:border-appLine md:pb-0 md:pl-3 ${
-                    entry.tentative ? "opacity-60" : ""
-                  }`}
-                  key={`${entry.label}-${entryIndex}`}
-                >
-                  <span className="absolute -left-[21px] top-1.5 h-2.5 w-2.5 border border-appLine bg-[var(--dome-gold)] md:-left-[6px]" />
-                  <p className="text-sm leading-snug md:text-[0.92rem]">{entry.label}</p>
-                  <p className="muted pt-1 text-xs">{entry.timeframe}</p>
-                </div>
-              ))}
             </div>
           </div>
         </div>

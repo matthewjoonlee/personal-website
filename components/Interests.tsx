@@ -1,14 +1,14 @@
 "use client";
 
 import { motion } from "@/lib/motion";
-import { Handshake, MenuBook, Payments, SportsBaseball, TrendingUp, Workspaces } from "@material-symbols-svg/react";
+import { Handshake, MenuBook, Payments, SmartToy, SportsBaseball, TrendingUp } from "@material-symbols-svg/react";
 import { sectionItem, sectionStagger } from "@/styles/motion";
 
 const interests = [
-  { label: "Stablecoins", icon: Payments },
-  { label: "Fintech", icon: Workspaces },
-  { label: "Prediction markets", icon: TrendingUp },
+  { label: "Fintech & Stablecoins", icon: Payments },
+  { label: "Transformers", icon: SmartToy },
   { label: "Market arbitrage and inefficiencies", icon: Handshake },
+  { label: "Prediction markets", icon: TrendingUp },
   { label: "Deep-value investing", icon: MenuBook },
   { label: "The Dodgers", icon: SportsBaseball }
 ];

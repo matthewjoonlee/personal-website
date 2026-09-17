@@ -20,8 +20,8 @@ export const theme = {
     }
   },
   typography: {
-    heading: "var(--font-sora), var(--font-dm-sans), \"Helvetica Neue\", Helvetica, Arial, sans-serif",
-    body: "var(--font-dm-sans), \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    heading: "var(--font-neue-montreal), \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    body: "var(--font-neue-montreal), \"Helvetica Neue\", Helvetica, Arial, sans-serif",
     mono: "var(--font-dm-mono), \"SFMono-Regular\", Menlo, Monaco, Consolas, \"Liberation Mono\", monospace"
   },
   motion: {
